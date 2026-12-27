@@ -157,7 +157,7 @@ namespace WPDtool
                                     {
                                         if (Directory.Exists(inWPDExtractedIMGBDir))
                                         {
-                                            IMGBRepack1.RepackIMGBType1(currentFile, outWPDImgbFile, inWPDExtractedIMGBDir, platform);
+                                            IMGBRepack1.RepackIMGBType1(currentFile, outWPDImgbFile, inWPDExtractedIMGBDir);
                                         }
                                     }
 
@@ -200,6 +200,8 @@ namespace WPDtool
                     }
                 }
             }
+
+            IMGBLibraryHandler.EndCurrentLibrarySession();
 
             Console.WriteLine("");
             Console.WriteLine("Finished repacking record files to " + "\"" + outWPDfileName + "\"");

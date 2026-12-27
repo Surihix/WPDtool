@@ -20,21 +20,10 @@ namespace WPDtool
             DeleteDirIfExists(extractWPDdir);
             Directory.CreateDirectory(extractWPDdir);
 
-            var platform = IMGBFlags.Platforms.win32;
-
             if (File.Exists(inWPDimgbFile))
             {
                 DeleteDirIfExists(extractIMGBdir);
                 Directory.CreateDirectory(extractIMGBdir);
-
-                if (inWPDimgbFile.EndsWith("ps3.imgb"))
-                {
-                    platform = IMGBFlags.Platforms.ps3;
-                }
-                else if (wpdFileName.EndsWith("x360.imgb"))
-                {
-                    platform = IMGBFlags.Platforms.ps3;
-                }
             }
 
 
@@ -118,7 +107,7 @@ namespace WPDtool
                         {
                             if (File.Exists(inWPDimgbFile))
                             {
-                                IMGBUnpack.UnpackIMGB(currentOutFile, inWPDimgbFile, extractIMGBdir, platform, true);
+                                IMGBUnpack.UnpackIMGB(currentOutFile, inWPDimgbFile, extractIMGBdir, true);
                             }
                         }
 
@@ -127,6 +116,8 @@ namespace WPDtool
                     }
                 }
             }
+
+            IMGBLibraryHandler.EndCurrentLibrarySession();
 
             Console.WriteLine("");
             Console.WriteLine("Finished unpacking file " + "\"" + Path.GetFileName(inWPDfile) + "\"");
