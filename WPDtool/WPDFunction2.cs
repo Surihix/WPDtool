@@ -60,18 +60,6 @@ namespace WPDtool
                 File.Copy(outWPDImgbFile, outWPDImgbFile + ".old");
             }
 
-            var platform = IMGBFlags.Platforms.win32;
-
-            if (outWPDfileName.EndsWith("ps3.xgr"))
-            {
-                platform = IMGBFlags.Platforms.ps3;
-            }
-            else if (outWPDfileName.EndsWith("x360.xgr"))
-            {
-                platform = IMGBFlags.Platforms.x360;
-            }
-
-
             using (var recordListReader = new StreamReader(recordsListFile))
             {
                 var isValidNum = uint.TryParse(recordListReader.ReadLine(), out uint totalRecords);
